@@ -3535,34 +3535,34 @@ static void weather_scene() {
     CHECK_MSG(s.slant * dir > 0 && flag * dir > 0 && smoke * dir > 0, "wind from %.0f: rain %d, flag %d, smoke %d",
               from, s.slant, flag, smoke);
   }
-  // Christmas is from Advent's first Sunday, or 1 December, to 13 January: the julenek stands by the cabin, the
-  // spruce has its lights after dark and the eaves theirs from dusk to dawn. A snowman comes once 8 cm of snow lie,
-  // and a snow lantern is lit by the door on a snowy evening.
+  // Christmas is from Advent's first Sunday, or 1 December, to 13 January: the julenek stands by the cabin, and the
+  // spruce and the eaves have their lights day and night. A snowman comes once 8 cm of snow lie, and a snow lantern
+  // is lit by the door on a snowy evening.
   met::Options deep{};
   deep.snow_cm = 12;
   met::Weather frost = wx("clearsky_day", 0, -5, 2, 200);
   draw(frost, utc(2026, 12, 20, 11), deep);
-  bool nek = s.nek.x >= 0 && !s.yule_lights && !s.nlights, man = s.snowman.x >= 0 && s.lantern.x < 0;
+  bool nek = s.nek.x >= 0 && s.at.yule && s.nlights, man = s.snowman.x >= 0 && s.lantern.x < 0;
   draw(frost, utc(2027, 1, 13, 3), deep);
-  bool night = s.nek.x >= 0 && s.yule_lights && s.nlights && s.lantern.x < 0;  // asleep, the lights still on
+  bool night = s.nek.x >= 0 && s.at.yule && s.nlights && s.lantern.x < 0;  // asleep, the lights still on
   draw(frost, utc(2027, 1, 13, 18), deep);
-  bool evening = s.yule_lights && s.nlights && s.lantern.x >= 0;
+  bool evening = s.at.yule && s.nlights && s.lantern.x >= 0;
   deep.snow_cm = 3;
   draw(frost, utc(2027, 1, 14, 18), deep);
-  CHECK_MSG(nek && man && night && evening && s.nek.x < 0 && !s.yule_lights && !s.nlights && s.snowman.x < 0 &&
-                s.lantern.x >= 0,
-            "the julenek by day %d, the snowman %d, the lights at night %d, the evening's and the lantern %d, and "
-            "after Christmas: nek %d, lights %d, snowman in 3 cm %d",
-            nek, man, night, evening, s.nek.x, s.yule_lights, s.snowman.x);
+  CHECK_MSG(
+      nek && man && night && evening && s.nek.x < 0 && !s.at.yule && !s.nlights && s.snowman.x < 0 && s.lantern.x >= 0,
+      "the julenek and the lights by day %d, the snowman %d, the lights at night %d, the evening's and the "
+      "lantern %d, and after Christmas: nek %d, lights %d, snowman in 3 cm %d",
+      nek, man, night, evening, s.nek.x, s.at.yule, s.snowman.x);
   // in town they stand in the park, all below the road, and the old houses have the lights
   deep.snow_cm = 12;
   deep.ground = met::G_CITY;
   draw(frost, utc(2026, 12, 20, 17), deep);
   int park = std::min({s.nek.y, s.snowman.y, s.lantern.y});
   CHECK_MSG(
-      s.nek.x >= 0 && s.snowman.x >= 0 && s.lantern.x >= 0 && park > met::ROAD_NEAR && s.yule_lights,
+      s.nek.x >= 0 && s.snowman.x >= 0 && s.lantern.x >= 0 && park > met::ROAD_NEAR && s.at.yule,
       "Christmas in town: the julenek at %d, the snowman at %d, the lantern at %d, the highest at row %d, lights %d",
-      s.nek.x, s.snowman.x, s.lantern.x, park, s.yule_lights);
+      s.nek.x, s.snowman.x, s.lantern.x, park, s.at.yule);
   deep.ground = met::G_HILLS;
   // Advent's first Sunday is 29 November in 2026 and 3 December in 2028, when 1 December starts it
   for (auto f : {std::make_tuple(utc(2026, 11, 28, 12), false), std::make_tuple(utc(2026, 11, 29, 12), true),

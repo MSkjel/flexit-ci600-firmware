@@ -2,7 +2,7 @@
 static void live_days() {
   step("the weather animations: the days (packages/code/met/met_live_days.h)");
   // show, symbol, clouds high mid low, rain, wind, temperature, fog, UTC, ground, heater, seconds, shots, lat lon
-  // the spruce has its lights from Advent, glinting every night
+  // the spruce has its lights from Advent, glinting day and night
   show({"The lights on the spruce", "clearsky_night", 0, 0, 0, 0, 2, -6, 0, utc(2026, 12, 6, 18), met::G_HILLS, 2, 30,
         2});
   // Christmas Eve, a frosty evening: the lights, the star, the candles, and the sleigh

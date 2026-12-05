@@ -221,7 +221,7 @@ static void live_rare() {
   e.coast = true;
   CHECK_MSG(!live::RARE[10].fits(e), "the huldra by the sea");
   // a nisse on his way to the cabin over the snow on a December night before Christmas Eve
-  show({"Firelight in the window + Smoke from the chimney + By the cabin at night", "cloudy", 0, 70, 0, 0, 3, -5, 0,
+  show({"Smoke from the chimney + The advent star + By the cabin at night", "cloudy", 0, 70, 0, 0, 3, -5, 0,
         utc(2026, 12, 10, 18), met::G_HILLS, 90, 10, 0},
        "advent");
   e = live::SEEN;
@@ -350,8 +350,8 @@ static void live_rare() {
   e = live::SEEN;
   CHECK_MSG(live::RARE[24].fits(e), "the Perseids: no meteor shower, %d.%d, dark %d", e.at.day, e.at.month, e.at.dark);
   p = rare(24, "shooting", "meteors", 36, 8);
-  int stars = !p.empty();  // each from where it likes, burning down along its 40 px
-  for (size_t i = 1; i < p.size(); i++)
+  int stars = p.size() > 1;  // each from where it likes, burning down along its 40 px, after where it was placed
+  for (size_t i = 2; i < p.size(); i++)
     stars += abs(p[i].y - p[i - 1].y) > 16 || abs(p[i].x - p[i - 1].x) > 44;
   CHECK_MSG(stars >= live::METEORS - 2 && stars <= live::METEORS, "the meteor shower: %d falling stars", stars);
   e.at.day = 20;
