@@ -16,7 +16,7 @@ typedef struct {
 } part_t;
 static part_t parts[PIC_PARTS];
 
-static int to255(int v) { return (v * 255 + FULL / 2) / FULL; }  // from 1/1000
+static int to255(int v) { return (int) (((int64_t) v * 255 + FULL / 2) / FULL); }  // from 1/1000
 static lv_opa_t opa8(int opa) { return (lv_opa_t) to255(opa); }
 static int zoom(int size, int n) { return size == FULL ? n : LV_MAX(1, (n * size + FULL / 2) / FULL); }
 // Its box px across or down at its sizes
