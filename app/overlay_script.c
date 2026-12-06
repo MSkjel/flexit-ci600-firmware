@@ -608,7 +608,8 @@ uint16_t script_rows(const place_t *p) {
   for (int row = 0; row < shown(p, 1); row += 4) {  // every fourth says enough
     row_t r;
     script_row(p, row, &r);
-    sum = hash32(sum + (uint32_t) (r.shift + 3 * r.size + 5 * r.opa + 7 * r.light + 11 * r.phase));
+    sum = hash32(sum + (uint32_t) r.shift + 3u * (uint32_t) r.size + 5u * (uint32_t) r.opa + 7u * (uint32_t) r.light +
+                 11u * (uint32_t) r.phase);
   }
   return (uint16_t) (sum | 1);
 }
